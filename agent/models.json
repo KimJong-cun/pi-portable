@@ -1,0 +1,262 @@
+{
+  "providers": {
+    "codex": {
+      "name": "codex",
+      "baseUrl": "https://example.invalid/v1",
+      "api": "openai-responses",
+      "apiKey": "PI_CODEX_API_KEY",
+      "models": [
+        {
+          "id": "codex-auto-review",
+          "name": "codex-auto-review",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 502000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 0.18,
+            "output": 1.08,
+            "cacheRead": 0.018,
+            "cacheWrite": 1.62
+          }
+        },
+        {
+          "id": "gpt-6-luna",
+          "name": "gpt-6-luna",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 502000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "cost": {
+            "input": 0.018,
+            "output": 0.09,
+            "cacheRead": 0.0018,
+            "cacheWrite": 0.0225
+          }
+        },
+        {
+          "id": "gpt-6.1-sol",
+          "name": "gpt-6.1-sol",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 502000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "cost": {
+            "input": 0.36,
+            "output": 1.8,
+            "cacheRead": 0.018,
+            "cacheWrite": 0.45
+          }
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "cost": {
+            "input": 1.44,
+            "output": 7.2,
+            "cacheRead": 0.072,
+            "cacheWrite": 1.8
+          },
+          "name": "gpt-6.3-astra",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 502000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          }
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "name": "gpt-5.6-luna",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 502000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "cost": {
+            "input": 0.18,
+            "output": 1.08,
+            "cacheRead": 0.018,
+            "cacheWrite": 0.81
+          }
+        },
+        {
+          "id": "gpt-5.6-sol",
+          "name": "gpt-5.6-sol",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 502000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "cost": {
+            "input": 0.9,
+            "output": 5.4,
+            "cacheRead": 0.09,
+            "cacheWrite": 1.215
+          }
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "name": "gpt-6.2-sol",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 502000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "cost": {
+            "input": 0.36,
+            "output": 1.8,
+            "cacheRead": 0.018,
+            "cacheWrite": 0.45
+          }
+        },
+        {
+          "id": "gpt-6-astra",
+          "cost": {
+            "input": 1.8,
+            "output": 9.0,
+            "cacheRead": 0.18,
+            "cacheWrite": 2.25
+          },
+          "name": "gpt-6-astra",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 502000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          }
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "cost": {
+            "input": 1.44,
+            "output": 7.2,
+            "cacheRead": 0.072,
+            "cacheWrite": 1.8
+          },
+          "name": "gpt-6.2-astra",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 502000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          }
+        },
+        {
+          "id": "gpt-6.1-terra",
+          "name": "gpt-6.1-terra",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 502000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "cost": {
+            "input": 0.18,
+            "output": 0.9,
+            "cacheRead": 0.009,
+            "cacheWrite": 0.225
+          }
+        }
+      ]
+    }
+  }
+}

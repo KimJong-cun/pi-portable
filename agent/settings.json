@@ -1,0 +1,23 @@
+{
+  "theme": "claude-clay",
+  "lastChangelogVersion": "1.10.0",
+  "defaultProvider": "codex",
+  "defaultModel": "gpt-6.3-astra",
+  "defaultThinkingLevel": "low",
+  "extensions": [
+    "./npm/pi-lsp-global/dist/index.js"
+  ],
+  "packages": [
+    "npm:pi-web-access@0.49.0",
+    "npm:@juicesharp/rpiv-ask-user-question@2.16.0",
+    "npm:pi-context@2.3.0",
+    "git:github.com/hakergeniusz/pi-caveman",
+    "npm:cc-my-pi@1.4.3",
+    "npm:pi-tree-sitter@0.2.8",
+    {
+      "source": "npm:pi-lsp-extension@1.4.0",
+      "extensions": []
+    }
+  ],
+  "quietStartup": true
+}

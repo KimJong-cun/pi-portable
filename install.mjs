@@ -1,0 +1,17 @@
+import {cpSync,existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {homedir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execSync} from 'node:child_process';
+const dst=process.argv[2]?resolve(process.argv[2]):join(homedir(),'.pi','agent');
+if(existsSync(dst)) throw Error(`目录已存在，请先备份并移走：${dst}`);
+const url=new URL(process.env.PI_CODEX_BASE_URL||'');
+if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash) throw Error('请提供不含凭据的 HTTPS 服务地址');
+mkdirSync(dst,{recursive:true});
+cpSync(fileURLToPath(new URL('./agent/',import.meta.url)),dst,{recursive:true});
+const file=join(dst,'models.json');
+const models=JSON.parse(readFileSync(file,'utf8'));
+models.providers.codex.baseUrl=url.href.replace(/\/$/,'');
+writeFileSync(file,JSON.stringify(models,null,2));
+execSync('npm install --ignore-scripts --no-audit --no-fund',{cwd:join(dst,'npm/pi-lsp-global'),stdio:'inherit'});
+console.log('已安装至',dst);

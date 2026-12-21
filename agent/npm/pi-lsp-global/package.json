@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "tree-sitter-wasms": "^0.1.13",
+    "vscode-languageserver-protocol": "^3.17.5",
+    "web-tree-sitter": "^0.24.7"
+  }
+}
