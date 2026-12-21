@@ -1,4 +1,17 @@
-# Pi 跨电脑部署
+## Windows x64 一键安装
+
+登录 GitHub 后克隆私有仓库，双击 `setup.cmd`。也可在已登录 gh 且有 Git 的 PowerShell 中运行：
+
+```powershell
+gh repo clone KimJong-cun/pi-portable
+if ($LASTEXITCODE -eq 0) { .\pi-portable\setup.cmd }
+```
+
+需有 WinGet 和 OpenSSH 客户端。关闭 Pi，若已有 `~/.pi/agent`，请先备份并移走。脚本检测 Node（已装旧版需手动升级到 24+）、Git、Python，缺失时通过 WinGet 安装；随后全局安装或调整 Pi、OfficeCLI、memory-brain、Pyright、TypeScript、Bash、HTML/CSS/JSON 等语言服务版本，缺少 RTK 时下载并校验 SHA-256。安装可能需要确认系统提示。MATLAB 和 clangd 需另装。
+
+按提示输入 HTTPS 服务地址和密钥。脚本自动启动 Pi，首次启动联网拉取剩余扩展和技能，留意安装警告。密钥仅在本次进程有效。下次启动见下方密钥命令。失败后若已生成 agent 目录，先检查并移走再重试。
+
+## 手动安装 Pi（不装外部工具）
 Windows PowerShell，先安装 Node.js 24、Git 和 GitHub CLI，并确认账号有此私有仓库权限。先关闭 Pi。已有 `~/.pi/agent` 时脚本拒绝覆盖，请先备份并移走；回滚时移走新目录，恢复原目录即可。
 
 ```powershell
