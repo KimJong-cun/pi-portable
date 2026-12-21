@@ -1,3 +1,21 @@
+## Linux 一键安装（Bash，x86_64 / ARM64）
+
+登录 GitHub 下载私有仓库并解压，在仓库目录执行 `bash setup.sh`。已登录 gh 的电脑也可直接执行：
+
+```bash
+gh repo clone KimJong-cun/pi-portable && cd pi-portable && bash setup.sh
+```
+
+面向现代 glibc 系统（如 Ubuntu 22.04+、Debian 12+）。用普通用户运行，缺少基础工具时通过 sudo 调用 apt 或 dnf。其他发行版需提前安装 Git、curl、Python 3、OpenSSH 客户端、tar、xz、coreutils 和 CA 证书。已有 `~/.pi/agent` 请先备份移走。
+
+自动补装 Node.js 24、RTK，下载归档校验 SHA-256，安装与 Windows 相同的 npm 工具、配置和技能。工具放在 `~/.local/share/pi-portable`，不改 shell 启动文件。按提示输入 HTTPS 服务地址和密钥，首次启动联网加载扩展。再次启动：
+
+```bash
+~/.local/share/pi-portable/bin/pi-start
+```
+
+密钥不写入文件。第三方工具可用性取决于平台；MATLAB、clangd 另装。下方手动安装说明仅适用于 Windows。
+
 ## Windows x64 一键安装
 
 登录 GitHub 后克隆私有仓库，双击 `setup.cmd`。也可在已登录 gh 且有 Git 的 PowerShell 中运行：
