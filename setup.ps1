@@ -25,6 +25,10 @@ npm.cmd install -g '@earendil-works/pi-coding-agent@1.10.0' '@officecli/officecl
 CheckExit
 $bin = npm.cmd prefix -g
 CheckExit
+$userPath = [Environment]::GetEnvironmentVariable('Path','User')
+if (($userPath -split ';') -notcontains $bin -and ($env:Path -split ';') -notcontains $bin) {
+    [Environment]::SetEnvironmentVariable('Path', "$bin;$userPath", 'User')
+}
 $env:Path = "$bin;$env:Path"
 if (!(Get-Command rtk.exe -ErrorAction SilentlyContinue)) {
     $tmp = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))

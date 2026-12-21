@@ -52,17 +52,6 @@ rtk --version
 officecli --version
 command -v memory-brain
 node install.mjs
-cat > "$prefix/bin/pi-start" <<'START'
-#!/usr/bin/env bash
-set -eu
-export PATH="$HOME/.local/share/pi-portable/bin:$HOME/.local/bin:$PATH"
-if [[ -z ${PI_CODEX_API_KEY:-} ]]; then
-  read -rsp 'API Key：' PI_CODEX_API_KEY
-  echo
-  export PI_CODEX_API_KEY
-fi
-exec pi "$@"
-START
-chmod 755 "$prefix/bin/pi-start"
+bash configure-path.sh
 cd "$HOME"
-"$prefix/bin/pi-start"
+"$prefix/launch/pi"

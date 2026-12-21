@@ -1,3 +1,5 @@
+使用官方 npm 包 `@earendil-works/pi-coding-agent@1.10.0`，未修改 Pi 核心。与官方基础安装不同：固定版本、预装配置和第三方扩展、调整用户 PATH；Linux 使用独立 npm 前缀及启动脚本，Windows 使用 npm 全局命令。Windows 重开终端后先按下方说明设置会话密钥，再运行 `pi`。
+
 ## Linux 一键安装（Bash，x86_64 / ARM64）
 
 登录 GitHub 下载私有仓库并解压，在仓库目录执行 `bash setup.sh`。已登录 gh 的电脑也可直接执行：
@@ -8,13 +10,13 @@ gh repo clone KimJong-cun/pi-portable && cd pi-portable && bash setup.sh
 
 面向现代 glibc 系统（如 Ubuntu 22.04+、Debian 12+）。用普通用户运行，缺少基础工具时通过 sudo 调用 apt 或 dnf。其他发行版需提前安装 Git、curl、Python 3、OpenSSH 客户端、tar、xz、coreutils 和 CA 证书。已有 `~/.pi/agent` 请先备份移走。
 
-自动补装 Node.js 24、RTK，下载归档校验 SHA-256，安装与 Windows 相同的 npm 工具、配置和技能。工具放在 `~/.local/share/pi-portable`，不改 shell 启动文件。按提示输入 HTTPS 服务地址和密钥，首次启动联网加载扩展。再次启动：
+自动补装 Node.js 24、RTK，下载归档校验 SHA-256，安装与 Windows 相同的 npm 工具、配置和技能。工具放在 `~/.local/share/pi-portable`，按 `$SHELL` 向 Bash、Zsh 或 Fish 的用户启动配置添加 PATH。按提示输入 HTTPS 服务地址和密钥，首次启动联网加载扩展。重开终端后直接启动：
 
 ```bash
-~/.local/share/pi-portable/bin/pi-start
+pi
 ```
 
-密钥不写入文件。第三方工具可用性取决于平台；MATLAB、clangd 另装。下方手动安装说明仅适用于 Windows。
+旧版 Linux 已安装用户在仓库执行 `git pull --ff-only && bash configure-path.sh`，无需重装。若已有同名命令，可用 `type -a pi` 检查优先级。交互式运行 `pi` 时若未设置 `PI_CODEX_API_KEY`，启动器会提示输入；带参数时直接透传，请预设环境变量。密钥不写入文件。第三方工具可用性取决于平台；MATLAB、clangd 另装。下方手动安装说明仅适用于 Windows。
 
 ## Windows x64 一键安装
 
