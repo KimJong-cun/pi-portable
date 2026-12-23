@@ -1,0 +1,8 @@
+{
+  "name": "pi-portable-dlc",
+  "private": true,
+  "version": "1.0.0",
+  "bin": {"pi-dlc": "dlc.mjs"},
+  "files": ["dlc.mjs"],
+  "engines": {"node": ">=24"}
+}

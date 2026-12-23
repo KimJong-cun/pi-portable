@@ -45,6 +45,8 @@ CheckExit
 officecli.cmd --version
 CheckExit
 Get-Command memory-brain.cmd,pi.cmd,ssh.exe | Select-Object Name
+npm.cmd install -g --install-links --ignore-scripts --no-audit --no-fund .
+CheckExit
 node install.mjs
 CheckExit
 $env:PI_CODEX_API_KEY = [Net.NetworkCredential]::new('',(Read-Host 'API Key (session only)' -AsSecureString)).Password

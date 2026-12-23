@@ -51,6 +51,7 @@ npm install -g --prefix "$prefix" @earendil-works/pi-coding-agent@1.10.0 @office
 rtk --version
 officecli --version
 command -v memory-brain
+npm install -g --prefix "$prefix" --install-links --ignore-scripts --no-audit --no-fund .
 node install.mjs
 bash configure-path.sh
 cd "$HOME"

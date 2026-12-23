@@ -52,3 +52,20 @@ pi
 首次启动联网下载 settings.json 列出的 npm 和 Git 扩展，包含 pi-context 提供的第 7 个 Skill。其余 6 个 Skill、RTK、Subagent、定制 LSP、主题、AGENTS.md 和子代理提示词随仓库复制。LSP 已改用当前用户目录。可用 `pi list` 核对包，在 Pi 输入 `/skill:` 检查技能。项目级 `project-settings.json` 仅为 ccMyPiSetupDone 标志，按需合并到项目 `.pi/settings.json`。
 
 按需另装 RTK >= 0.25、Python 3、officecli、memory-brain CLI、OpenSSH 和各语言服务器。第三方工具授权需重新配置。不迁移登录、会话、信任记录、记忆数据、SSH 私钥或缓存。Git 扩展跟随上游版本。
+
+## 可选项目 DLC
+
+新版 setup 自动安装 `pi-dlc` 命令，不预装论文 Agent。旧用户在更新后的 pi-portable 仓库根目录执行 `npm install -g --install-links --ignore-scripts .`。需要 Node.js 24+、Git 及 [pi-dlc 私有仓库](https://github.com/KimJong-cun/pi-dlc) 的 Git HTTPS 读取权限。PowerShell 如限制脚本，使用 `pi-dlc.cmd`。
+
+进入**目标项目根目录**执行，按需选择，不要在全局 Pi 目录运行：
+
+```sh
+pi-dlc list
+pi-dlc install 会议agent
+pi-dlc install 期刊agent
+pi-dlc installed
+pi-dlc update 会议agent
+pi-dlc remove 会议agent
+```
+
+安装后重启 Pi，使用项目范围的 `ei-paper-writer` 或 `paper-writer`。期刊配置在 `.pi/paper-writer/project.md`。只安装选定包的 `.pi` 内容，不改项目 AGENTS.md。已有非托管同名文件会中止安装，不自动接管旧项目。更新或卸载保留用户改动，保留的文件可能需要手动整理后才能重装。`.pi/dlc` 为管理记录，请勿手动删除。变更前的被替换/删除文件备份在 `~/.pi/dlc-backups/`。一次只运行一条管理命令。仅安装已审查可信的技能。
