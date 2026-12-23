@@ -47,10 +47,9 @@ if ! command -v rtk >/dev/null; then
   tar -xzf "$tmp/archive" -C "$tmp"
   install -m755 "$(find "$tmp" -type f -name rtk -print -quit)" "$prefix/bin/rtk"
 fi
-npm install -g --prefix "$prefix" @earendil-works/pi-coding-agent@1.10.0 @officecli/officecli@1.0.165 memory-brain@0.1.0 pyright@1.1.414 typescript@6.0.3 typescript-language-server@6.1.0 bash-language-server@5.8.1 vscode-langservers-extracted@4.10.0
+npm install -g --prefix "$prefix" @earendil-works/pi-coding-agent@1.10.0 @officecli/officecli@1.0.165 pyright@1.1.414 typescript@6.0.3 typescript-language-server@6.1.0 bash-language-server@5.8.1 vscode-langservers-extracted@4.10.0
 rtk --version
 officecli --version
-command -v memory-brain
 npm install -g --prefix "$prefix" --install-links --ignore-scripts --no-audit --no-fund .
 node install.mjs
 bash configure-path.sh

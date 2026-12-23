@@ -27,7 +27,7 @@ gh repo clone KimJong-cun/pi-portable
 if ($LASTEXITCODE -eq 0) { .\pi-portable\setup.cmd }
 ```
 
-需有 WinGet 和 OpenSSH 客户端。关闭 Pi，若已有 `~/.pi/agent`，请先备份并移走。脚本检测 Node（已装旧版需手动升级到 24+）、Git、Python，缺失时通过 WinGet 安装；随后全局安装或调整 Pi、OfficeCLI、memory-brain、Pyright、TypeScript、Bash、HTML/CSS/JSON 等语言服务版本，缺少 RTK 时下载并校验 SHA-256。安装可能需要确认系统提示。MATLAB 和 clangd 需另装。
+需有 WinGet 和 OpenSSH 客户端。关闭 Pi，若已有 `~/.pi/agent`，请先备份并移走。脚本检测 Node（已装旧版需手动升级到 24+）、Git、Python，缺失时通过 WinGet 安装；随后全局安装或调整 Pi、OfficeCLI、Pyright、TypeScript、Bash、HTML/CSS/JSON 等语言服务版本，缺少 RTK 时下载并校验 SHA-256。安装可能需要确认系统提示。MATLAB 和 clangd 需另装。
 
 按提示输入 HTTPS 服务地址和密钥。脚本自动启动 Pi，首次启动联网拉取剩余扩展和技能，留意安装警告。密钥仅在本次进程有效。下次启动见下方密钥命令。失败后若已生成 agent 目录，先检查并移走再重试。
 
@@ -49,9 +49,21 @@ pi
 ```
 每个新终端需重新设置密钥。仅使用可信服务，需兼容 OpenAI Responses 和 `agent/models.json` 中的模型；换模型请同步调整 `settings.json`。不要将真实密钥写入仓库。
 
-首次启动联网下载 settings.json 列出的 npm 和 Git 扩展，包含 pi-context 提供的第 7 个 Skill。其余 6 个 Skill、RTK、Subagent、定制 LSP、主题、AGENTS.md 和子代理提示词随仓库复制。LSP 已改用当前用户目录。可用 `pi list` 核对包，在 Pi 输入 `/skill:` 检查技能。项目级 `project-settings.json` 仅为 ccMyPiSetupDone 标志，按需合并到项目 `.pi/settings.json`。
+首次启动联网下载 settings.json 列出的 npm 和 Git 扩展，包含 pi-context 提供的第 6 个 Skill。其余 5 个 Skill、RTK、Subagent、定制 LSP、主题、AGENTS.md 和子代理提示词随仓库复制。LSP 已改用当前用户目录。可用 `pi list` 核对包，在 Pi 输入 `/skill:` 检查技能。项目级 `project-settings.json` 仅为 ccMyPiSetupDone 标志，按需合并到项目 `.pi/settings.json`。
 
-按需另装 RTK >= 0.25、Python 3、officecli、memory-brain CLI、OpenSSH 和各语言服务器。第三方工具授权需重新配置。不迁移登录、会话、信任记录、记忆数据、SSH 私钥或缓存。Git 扩展跟随上游版本。
+按需另装 RTK >= 0.25、Python 3、officecli、OpenSSH 和各语言服务器。第三方工具授权需重新配置。不迁移登录、会话、信任记录、记忆数据、SSH 私钥或缓存。Git 扩展跟随上游版本。
+
+## 长期记忆：Hindsight
+
+直接使用 [Hindsight 官方仓库](https://github.com/hindsightai/hindsight) 和 [官方 Pi 集成](https://www.npmjs.com/package/@vectorize-io/hindsight-coding-agents)。本仓库不打包第三方源码、模型、密钥或记忆数据库。基础安装不会自动上传会话。
+
+先按官方说明部署记忆服务。若本地服务监听 `127.0.0.1:9077`，在完成 Pi 基础安装后执行以下命令并重启 Pi；其他端口请替换为实际地址：
+
+```sh
+npx @vectorize-io/hindsight-coding-agents install pi --server self-hosted --api-url http://127.0.0.1:9077
+```
+
+该命令仅安装并连接官方扩展，不启动服务。启用前请确认记忆写入范围和模型提供商：即使数据库在本地，远程模型也可能接收会话内容并产生费用。
 
 ## 可选项目 DLC
 

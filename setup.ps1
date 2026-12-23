@@ -21,7 +21,7 @@ if (!(Get-Command python.exe -ErrorAction SilentlyContinue) -or (Get-Command pyt
 }
 python.exe --version
 CheckExit
-npm.cmd install -g '@earendil-works/pi-coding-agent@1.10.0' '@officecli/officecli@1.0.165' 'memory-brain@0.1.0' 'pyright@1.1.414' 'typescript@6.0.3' 'typescript-language-server@6.1.0' 'bash-language-server@5.8.1' 'vscode-langservers-extracted@4.10.0'
+npm.cmd install -g '@earendil-works/pi-coding-agent@1.10.0' '@officecli/officecli@1.0.165' 'pyright@1.1.414' 'typescript@6.0.3' 'typescript-language-server@6.1.0' 'bash-language-server@5.8.1' 'vscode-langservers-extracted@4.10.0'
 CheckExit
 $bin = npm.cmd prefix -g
 CheckExit
@@ -44,7 +44,7 @@ rtk.exe --version
 CheckExit
 officecli.cmd --version
 CheckExit
-Get-Command memory-brain.cmd,pi.cmd,ssh.exe | Select-Object Name
+Get-Command pi.cmd,ssh.exe | Select-Object Name
 npm.cmd install -g --install-links --ignore-scripts --no-audit --no-fund .
 CheckExit
 node install.mjs
