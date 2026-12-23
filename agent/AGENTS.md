@@ -44,4 +44,5 @@
 - No redundant pleasantries, compliments, emojis or leading closing remarks.
 - Always output in Chinese.
 ## 本地文件交付（全局）
+- 每次交付本地文件时，必须单独列出「[打开目标文件所在文件夹](file:///实际所在目录)」一栏，链接指向已核实的文件直接父目录，并明文附上可复制的 Windows 完整保存路径。涉及多个目录时，按目录分组，每组均提供此栏及对应文件链接。
 - 所有项目交付任何本地文件时，先核实路径，逐个提供 Markdown 绝对 file:/// 链接，方便在 Pi 中 Ctrl + 左键打开。用正斜杠，空格、& 等特殊字符做 URL 编码，不用相对路径或仅给纯文本路径。示例：[打开文件](file:///C:/目录/My%20File%20%26%20Notes.pdf)。
